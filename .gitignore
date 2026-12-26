@@ -1,0 +1,28 @@
+*.exe
+*.dll
+*.log
+*.lnk
+*.zip
+__pycache__/
+*.pyc
+Runtime/
+Model/
+Tools/
+Cache/
+cache/
+Prepared/
+Library/
+Creator Library/
+Studios/SFX Studio/SFX/
+Studios/*/Studio/*.txt
+Studios/Caption Studio/App/settings.json
+.env*
+*.pem
+*.key
+*.mp4
+*.wav
+*.mp3
+*.mov
+*.mogrt
+*.cube
+*.vlt

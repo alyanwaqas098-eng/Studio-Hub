@@ -1,0 +1,79 @@
+{
+  "fps": 60,
+  "maxEdge": 1920,
+  "encoder": "libx264",
+  "quality": 15,
+  "transcription": {
+    "enabled": true,
+    "model": "small",
+    "language": null,
+    "device": "cpu"
+  },
+  "captions": {
+    "enabled": true,
+    "font": "C:/Windows/Fonts/ariblk.ttf",
+    "maxWords": 7,
+    "pauseMs": 320,
+    "rise": 3,
+    "accent": [
+      "yellow",
+      "lime",
+      "cyan",
+      "pink"
+    ],
+    "leadMs": 25,
+    "faces": {
+      "main": {
+        "file": "LeagueSpartan.ttf",
+        "weight": 800,
+        "tracking": 8,
+        "width": 1.007
+      },
+      "wide": {
+        "file": "Outfit.ttf",
+        "weight": 900,
+        "tracking": 16,
+        "width": 0.85
+      },
+      "italic": {
+        "file": "LeagueSpartan.ttf",
+        "weight": 850,
+        "tracking": 9,
+        "width": 1,
+        "slant": 0.19
+      }
+    },
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 1
+  },
+  "grade": {
+    "enabled": true,
+    "strength": 0.7
+  },
+  "motion": {
+    "enabled": true,
+    "strength": 0.5,
+    "gapMs": 3200
+  },
+  "audio": {
+    "enabled": true,
+    "targetLUFS": -16,
+    "maxGainDb": 12
+  },
+  "sfx": {
+    "enabled": true,
+    "gapMs": 2050,
+    "maxPer10s": 3,
+    "levelDb": -20,
+    "collisionsMs": []
+  },
+  "portrait": true,
+  "focusKeys": [],
+  "music": {
+    "file": null,
+    "levelDb": -29
+  }
+}

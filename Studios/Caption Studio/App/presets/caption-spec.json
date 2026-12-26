@@ -1,0 +1,184 @@
+{
+  "candidate": {
+    "status": "ESTIMATED reproduction controls",
+    "font": "Arial Black",
+    "weight": 900,
+    "case": "upper",
+    "capHeight": 60,
+    "trackingPx": 10,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "lineCentersY": [
+      906,
+      998
+    ],
+    "maxLines": 2,
+    "maxWidthRatio": 0.91,
+    "groupWords": [
+      1,
+      7
+    ],
+    "layout": "Measure final glyph advances before revealing any word. Break at word boundaries to minimize maximum line width. Split overflows at a pause.",
+    "palette": {
+      "base": "#FFFFFF",
+      "yellow": "#FDD715",
+      "lime": "#36E800",
+      "cyan": "#00FFFF",
+      "red": "#FF210D",
+      "pink": "#FF418B"
+    },
+    "accent": "Per span or speaker. Keep previous fills until group release.",
+    "layersBackToFront": [
+      {
+        "type": "shadow",
+        "sigma": 48,
+        "dy": 8,
+        "alpha": 0.72
+      },
+      {
+        "type": "colored halo",
+        "sigma": 25,
+        "alpha": 0.38
+      },
+      {
+        "type": "contact shadow",
+        "sigma": 6,
+        "dy": 9,
+        "alpha": 0.9
+      },
+      {
+        "type": "fill",
+        "stroke": 0
+      }
+    ],
+    "variants": {
+      "single": {
+        "scaleTimeMs": [
+          0,
+          50,
+          83,
+          150,
+          217,
+          283,
+          350,
+          483
+        ],
+        "scale": [
+          0.7,
+          0.802,
+          0.873,
+          0.929,
+          0.96,
+          0.984,
+          1,
+          1.024
+        ],
+        "alphaTimeMs": [
+          0,
+          83,
+          350,
+          517
+        ],
+        "alpha": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "interpolation": "monotone cubic, no rebound",
+        "rotationDeg": 0
+      },
+      "phrase": {
+        "wordTimeMs": [
+          0,
+          50,
+          133
+        ],
+        "opacity": [
+          0,
+          0.55,
+          1
+        ],
+        "blurSigma": [
+          9,
+          4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "groupExitMs": 183,
+        "allowOverlap": true
+      },
+      "callout": {
+        "italic": true,
+        "delimiters": "asterisks",
+        "flashOptional": true
+      },
+      "fastSingle": {
+        "ms": [
+          0,
+          33,
+          67,
+          100,
+          133,
+          167,
+          200
+        ],
+        "scale": [
+          0.664,
+          0.828,
+          0.91,
+          0.948,
+          0.974,
+          0.991,
+          1
+        ],
+        "source": "C f0-12",
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "wordLeadMs": 0,
+    "wordLeadStatus": "uncalibrated default",
+    "fontSizePx": 88,
+    "scaleX": 0.812,
+    "phraseCapHeightPx": 65,
+    "gradientStops": {
+      "lime": [
+        [
+          0,
+          "#BFEB00"
+        ],
+        [
+          0.15,
+          "#36E800"
+        ],
+        [
+          1,
+          "#2DE300"
+        ]
+      ],
+      "red": [
+        [
+          0,
+          "#FF9322"
+        ],
+        [
+          0.2,
+          "#FF170B"
+        ],
+        [
+          1,
+          "#E5200E"
+        ]
+      ]
+    }
+  }
+}

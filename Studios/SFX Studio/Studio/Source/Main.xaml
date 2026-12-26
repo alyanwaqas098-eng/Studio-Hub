@@ -1,0 +1,61 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SFX Studio" WindowStyle="None" Height="725" Width="970" MinWidth="720" MinHeight="700" WindowStartupLocation="CenterScreen" Background="#202126" Foreground="#F1F4FA" FontFamily="Segoe UI" FontSize="13" AllowDrop="True" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="#13FFFFFF"/><Setter Property="Foreground" Value="#F0F3F8"/><Setter Property="BorderBrush" Value="#16FFFFFF"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="3,1"/><Setter Property="Padding" Value="12,6"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Grid><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6"/>
+<Border Name="over" CornerRadius="6" Background="Transparent"/>
+<ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="over" Property="Background" Value="#18FFFFFF"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="over" Property="Background" Value="#30000000"/></Trigger>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="over" Property="BorderBrush" Value="#92D7FF"/><Setter TargetName="over" Property="BorderThickness" Value="1"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".54"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Name="row" CornerRadius="7" Background="Transparent" Padding="10,7" Margin="0,1"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#22FFFFFF"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#32FFBB60"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="CheckBox"><Setter Property="Foreground" Value="#C6CDDB"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+<Style TargetType="ScrollBar"><Setter Property="Width" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="Transparent"><Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+ <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" Opacity="0"/></Track.DecreaseRepeatButton>
+ <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#77B2BDCA" CornerRadius="3" Margin="3,0,1,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+ <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" Opacity="0"/></Track.IncreaseRepeatButton>
+ </Track></Grid></ControlTemplate></Setter.Value></Setter><Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track" Orientation="Horizontal"><Track.Thumb><Thumb/></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter></Trigger></Style.Triggers></Style></Window.Resources><Border Name="prism" Padding="3" BorderThickness="1" BorderBrush="#29FFFFFF" CornerRadius="8" Background="#0EFFFFFF"><Grid>
+<DockPanel Margin="16,14">
+<DockPanel DockPanel.Dock="Top" Margin="0,0,0,15">
+<StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button Name="pin" Content="Pin" ToolTip="Stay above CapCut"/><Button Name="folder" Content="Folder" ToolTip="Open the SFX library"/><Button Name="add" Content="+ Import" Background="#F1BD78" Foreground="#281C0C" FontWeight="SemiBold"/><Button Name="minimize" Content="─"/><Button Name="maximize" Content="□"/><Button Name="quit" Content="✕"/></StackPanel>
+<StackPanel Name="dragbar" Background="Transparent" Cursor="SizeAll" Orientation="Horizontal"><TextBlock Text="⠿" Foreground="#EDB973" FontSize="27" VerticalAlignment="Center"/><TextBlock Text="  SFX Studio" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+</DockPanel>
+<TextBlock DockPanel.Dock="Bottom" Foreground="#C3C7D0" Name="status" Margin="2,10,0,0" TextTrimming="CharacterEllipsis" FontSize="12"/>
+<Border Background="#68111720" DockPanel.Dock="Bottom" CornerRadius="9" Padding="13" Margin="0,10,0,0">
+<StackPanel>
+<DockPanel><TextBlock Name="time" DockPanel.Dock="Right" Foreground="#95A4BB" Margin="8,0,0,0"/><TextBlock Name="title" Text="Choose a sound" TextTrimming="CharacterEllipsis" FontSize="14" FontWeight="SemiBold"/></DockPanel>
+<Canvas Name="wave" Height="96" Background="#73141619" Margin="0,11" ClipToBounds="True" Cursor="Cross" ToolTip="Click to seek. Drag across the waveform to select a section."/>
+<DockPanel Margin="-3,0"><Button Name="drag" DockPanel.Dock="Right" Content="Drag to editor" Background="#F1BD78" Foreground="#281C0C" FontWeight="SemiBold" ToolTip="Drag into an editor or folder. Click to prepare an edited copy."/>
+<Button Name="play" Content="▶" Width="43"/><Button Name="stop" Content="■" Width="40"/><Button Name="reset" Content="Reset"/><Button Name="edit" Content="Edit"/><Slider Name="volume" Margin="10,0" Minimum="0" Maximum="1" Value=".7" VerticalAlignment="Center" ToolTip="Listening volume"/></DockPanel>
+<StackPanel Name="tools" Visibility="Collapsed" Margin="0,11,0,0">
+<WrapPanel><TextBlock Text="Gain  " VerticalAlignment="Center"/><ComboBox Name="gain" Width="64"/><TextBlock Text="   Speed  " VerticalAlignment="Center"/><ComboBox Name="speed" Width="60"/><TextBlock Text="   Pitch  " VerticalAlignment="Center"/><ComboBox Name="pitch" Width="62"/><CheckBox Name="reverse" Content="Reverse" Margin="10,0,0,0"/></WrapPanel>
+<DockPanel Margin="0,9,0,0"><Button Name="save" DockPanel.Dock="Right" Content="Save copy"/><CheckBox Name="fade" Content="Soft fades"/><CheckBox Name="hover" Content="Hover preview" Margin="14,0,0,0"/><Button Name="record" Content="Record" Margin="8,0"/></DockPanel>
+</StackPanel>
+</StackPanel></Border>
+<DockPanel>
+<Border DockPanel.Dock="Left" BorderThickness="0,0,1,0" BorderBrush="#393A3C" Margin="0,0,14,0" Padding="0,0,12,0">
+<StackPanel Width="148"><StackPanel Name="tabs">
+<Button Content="My Sounds"/><Button Content="Music"/><Button Content="Favorites"/>
+<Button Content="Free Library" ToolTip="Sounds, LUTs, motion elements and arrows"/>
+</StackPanel>
+</StackPanel></Border>
+<Border DockPanel.Dock="Top" CornerRadius="9" Padding="12,10" Background="#18FFFFFF"><DockPanel>
+<TextBlock Text="⌕  " FontSize="18" Foreground="#9EAAC0"/><TextBlock DockPanel.Dock="Right" Name="count" Foreground="#93A2B9" VerticalAlignment="Center"/>
+<Grid><TextBlock Name="hint" Text="Search sounds, moods or folders" Foreground="#8994AA" VerticalAlignment="Center" IsHitTestVisible="False"/><TextBox Name="search" Foreground="White" CaretBrush="White" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center"/></Grid></DockPanel></Border>
+<DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+<StackPanel Name="packs" Orientation="Horizontal" DockPanel.Dock="Right">
+<Button Content="Sounds"/><Button Content="LUTs"/><Button Content="Motion" ToolTip="Motion graphics templates"/><Button Content="Arrows" ToolTip="Arrow animations"/>
+</StackPanel>
+<TextBlock Name="section" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#EDB973" TextTrimming="CharacterEllipsis"/></DockPanel>
+<ListBox Name="list" Background="Transparent" Foreground="#EDF1F8" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.VirtualizationMode="Recycling">
+<ListBox.ItemTemplate><DataTemplate><DockPanel>
+<Button DockPanel.Dock="Right" Content="{Binding Star}" Tag="{Binding File}" Background="Transparent" BorderBrush="Transparent" Foreground="#EDB973" Padding="9,4" FontSize="19" ToolTip="Toggle favorite"/>
+<TextBlock Text="{Binding Format}" DockPanel.Dock="Right" Foreground="#99A6BB" VerticalAlignment="Center" FontSize="11" Margin="9,0"/>
+<Viewbox Width="128" Height="32" Margin="5,0,10,0" DockPanel.Dock="Right" Visibility="{Binding Visibility}"><Path Data="{Binding Graph}" Stroke="#C8C4BB" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
+<TextBlock Text="{Binding Mark}" DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="#EDB973" Margin="0,0,13,0"/>
+<StackPanel><TextBlock Text="{Binding Title}" FontSize="14" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Group}" Foreground="#B2BAC5" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/></StackPanel>
+</DockPanel></DataTemplate></ListBox.ItemTemplate></ListBox></DockPanel>
+</DockPanel></Grid></Border></Window>
